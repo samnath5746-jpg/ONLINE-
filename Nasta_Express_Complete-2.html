@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasta Express</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:12px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #ddd}
+select,input,textarea{width:100%;padding:10px;margin:5px 0}
+button{padding:12px;width:100%;background:green;color:white;border:none;border-radius:6px}
+.total{font-size:20px;font-weight:bold}
+.notice{background:#ffe8e8;padding:10px;border-radius:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🍽️ Nasta Express</h1>
+<p>स्वाद का एक्सप्रेस सफर 🚀</p>
+
+<h2>🛒 आइटम चुनें</h2>
+
+<div id="items"></div>
+
+<p>🛵 डिलीवरी चार्ज: ₹28</p>
+<p>🚚 न्यूनतम ऑर्डर: ₹160</p>
+<p class="total">💰 कुल राशि: ₹<span id="total">28</span></p>
+
+<h2>📝 ग्राहक विवरण</h2>
+<input id="name" placeholder="ग्राहक का नाम">
+<input id="mobile" placeholder="मोबाइल नंबर">
+<textarea id="address" placeholder="पूरा पता"></textarea>
+
+<button onclick="sendOrder()">📲 WhatsApp पर ऑर्डर करें</button>
+
+<div class="notice">
+<b>⏰ सेवा समय</b><br>
+रविवार से शुक्रवार: 8 AM - 8 PM<br>
+शनिवार: सेवा बंद
+</div>
+
+<h2>📍 संपर्क जानकारी</h2>
+<p>Main Location: Bhanpuri</p>
+<p>Delivery Area: Taragaon, Devda, Sonarpal</p>
+<p>Mobile: 8103378687</p>
+
+</div>
+
+<script>
+const delivery=28;
+const products=[
+["समोसा",20],["बड़ा",20],["बालूशाही",20],
+["आलू भजिया",20],["भजिया",20],["जलेबी",20],["गुपचुप",20]
+];
+
+const box=document.getElementById("items");
+
+products.forEach((p,i)=>{
+ box.innerHTML+=`
+ <div class="item">
+ <span>${p[0]}</span>
+ <select onchange="calc()" id="p${i}">
+ <option value="0">नहीं चाहिए</option>
+ <option value="20">₹20</option>
+ <option value="40">₹40</option>
+ <option value="60">₹60</option>
+ <option value="100">₹100</option>
+ <option value="200">₹200</option>
+ </select>
+ </div>`;
+});
+
+function calc(){
+ let t=delivery;
+ products.forEach((p,i)=>t+=Number(document.getElementById("p"+i).value));
+ document.getElementById("total").innerText=t;
+}
+
+function sendOrder(){
+ let total=Number(document.getElementById("total").innerText);
+ if(total < 160+delivery){
+   alert("न्यूनतम ऑर्डर ₹160 होना चाहिए");
+   return;
+ }
+ let msg="Nasta Express Order%0A";
+ msg+="नाम: "+document.getElementById("name").value+"%0A";
+ msg+="मोबाइल: "+document.getElementById("mobile").value+"%0A";
+ msg+="पता: "+document.getElementById("address").value+"%0A";
+ msg+="कुल राशि: ₹"+total;
+ window.open("https://wa.me/918103378687?text="+msg);
+}
+</script>
+</body>
+</html>
